@@ -1,0 +1,39 @@
+{
+  "appId": "ir.sepehr.foodagency.desktop",
+  "productName": "پخش غذایی سپهر",
+  "copyright": "Copyright © 2026 Sepehr Food Agency",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "electron/**/*",
+    "package.json",
+    "!**/node_modules/.vite/**",
+    "!data/**"
+  ],
+  "extraResources": [
+    { "from": "dist", "to": "dist" },
+    { "from": "dist-server", "to": "dist-server" }
+  ],
+  "asar": true,
+  "win": {
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ]
+  },
+  "nsis": {
+    "artifactName": "FoodAgency-Setup-${version}.${ext}",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "پخش غذایی سپهر",
+    "language": "1065"
+  },
+  "portable": {
+    "artifactName": "FoodAgency-Portable-${version}.${ext}"
+  }
+}
